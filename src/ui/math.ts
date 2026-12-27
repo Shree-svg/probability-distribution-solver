@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { escapeHtml } from './components';
 
 /**
  * Renders a LaTeX string into KaTeX HTML.
@@ -9,9 +10,11 @@ export function renderLatex(latex: string, displayMode = false): string {
     return katex.renderToString(latex, {
       throwOnError: false,
       displayMode,
+      // Explicit: never let LaTeX commands like \href produce live links/HTML.
+      trust: false,
     });
   } catch {
-    return `<span class="math-fallback">${latex}</span>`;
+    return `<span class="math-fallback">${escapeHtml(latex)}</span>`;
   }
 }
 
